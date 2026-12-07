@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韧锂智电 · MES 生产执行与质量追溯系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230ea5e9'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial'>R</text></svg>">
+</head>
+<body>
+
+<!-- 登录层 -->
+<div id="login-layer" class="login-layer hidden">
+    <div class="login-bg"></div>
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="logo-mark big">RL</div>
+            <div>
+                <h1>韧锂智电 · MES</h1>
+                <p>生产执行与质量追溯系统</p>
+            </div>
+        </div>
+        <div class="login-divider"></div>
+        <p class="login-desc">
+            面向智能可穿戴设备高比能柔性固态电池的制造执行平台，
+            覆盖工单派发、一电芯一码追溯、设备 OEE 与质量检验。
+        </p>
+        <form id="login-form" autocomplete="off">
+            <label class="field-label">账号</label>
+            <input class="input" id="login-username" placeholder="请输入用户名" value="admin">
+            <label class="field-label">密码</label>
+            <input class="input" id="login-password" type="password" placeholder="请输入密码" value="123456">
+            <div id="login-error" class="login-error"></div>
+            <button class="btn btn-primary btn-block" type="submit">登 录</button>
+        </form>
+        <div class="quick-login">
+            <span>体验账号</span>
+            <button type="button" data-user="admin" data-pwd="123456">管理员</button>
+            <button type="button" data-user="prod" data-pwd="123456">生产</button>
+            <button type="button" data-user="qc" data-pwd="123456">质量</button>
+        </div>
+    </div>
+    <div class="login-footer">韧锂智电科技（常州）有限公司（筹） · 可行性研究报告 5.5 数字化方案落地</div>
+</div>
+
+<!-- 主应用 -->
+<div id="app" class="app hidden">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-mark">RL</div>
+            <div class="logo-text">
+                <div class="logo-title">韧锂智电</div>
+                <div class="logo-sub">MES 生产执行系统</div>
+            </div>
+        </div>
+        <nav class="nav" id="nav">
+            <a class="nav-item" href="#/dashboard">
+                <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6V11h-6v9zm0-16v5h6V4h-6z"/></svg>
+                <span>运营看板</span>
+            </a>
+            <a class="nav-item" href="#/orders">
+                <svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6V2zm8 1.5V7h3.5L14 3.5zM8 11h9v1.6H8V11zm0 3.2h9v1.6H8v-1.6zm0 3.2h6v1.6H8v-1.6z"/></svg>
+                <span>生产工单</span>
+            </a>
+            <a class="nav-item" href="#/trace">
+                <svg viewBox="0 0 24 24"><path d="M9 2h6v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm-2 6v2h10V8H7zm0 4v2h10v-2H7zm0 4v2h7v-2H7z"/></svg>
+                <span>电芯追溯</span>
+            </a>
+            <a class="nav-item" href="#/equipment">
+                <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9.4 4a7.6 7.6 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7.9 7.9 0 0 1-2 1.2l-.4 2.6h-4l-.4-2.6a7.9 7.9 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6a7.6 7.6 0 0 1 0-2.4l-2-1.6 2-3.4 2.4 1a7.9 7.9 0 0 1 2-1.2L10.6 3h4l.4 2.6c.7.3 1.4.7 2 1.2l2.4-1 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/></svg>
+                <span>设备管理</span>
+            </a>
+            <a class="nav-item" href="#/quality">
+                <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3zm-1.2 14.4L6.6 12.2l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z"/></svg>
+                <span>质量检验</span>
+            </a>
+            <a class="nav-item" href="#/materials">
+                <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 9v8l10 5V14L2 9zm20 0-10 5v8l10-5V9z"/></svg>
+                <span>物料库存</span>
+            </a>
+            <a class="nav-item" href="#/products">
+                <svg viewBox="0 0 24 24"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM10 5h4v2h-4V5z"/></svg>
+                <span>产品型号</span>
+            </a>
+            <a class="nav-item" href="#/users" id="nav-users">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zM8 11c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.9 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
+                <span>用户管理</span>
+            </a>
+        </nav>
+        <div class="sidebar-foot">
+            <div class="foot-title">项目建设期</div>
+            <div class="foot-value">2026.01 — 2028.12</div>
+            <div class="foot-tag">达产 1 250 万只 / 年</div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div>
+                <div class="page-title" id="page-title">运营看板</div>
+                <div class="page-sub" id="page-sub">项目运营绩效指标实时监控</div>
+            </div>
+            <div class="topbar-right">
+                <div class="pill">
+                    <span class="dot-live"></span>数据实时同步
+                </div>
+                <div class="user-chip" id="user-chip">
+                    <div class="avatar" id="user-avatar">A</div>
+                    <div class="user-meta">
+                        <div class="user-name" id="user-name">—</div>
+                        <div class="user-role" id="user-role">—</div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" id="logout-btn">退出</button>
+                </div>
+            </div>
+        </header>
+        <main class="view" id="view"></main>
+    </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
